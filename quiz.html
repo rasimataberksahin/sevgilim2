@@ -1,0 +1,540 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Love Quiz 💗</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Inter,system-ui;
+            background: radial-gradient(circle at top,#1a0a1f,#050510);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .quiz-box {
+            width: 420px;
+            max-width: 90%;
+            background: rgba(255,255,255,.05);
+            backdrop-filter: blur(25px);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,.15);
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,.7);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 20px;
+            margin: 25px 0;
+            line-height: 1.4;
+        }
+
+        .answers button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg,#ff4d8d,#7c5cff);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .answers button:hover {
+                transform: scale(1.05);
+            }
+
+        .progress {
+            margin-top: 20px;
+            opacity: .6;
+        }
+
+        .result {
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        /* ===== QUIZ FX LAYER ===== */
+        #fxFireworks {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1; /* içerik üstte kalsın */
+            opacity: .55; /* göz yormasın */
+            filter: blur(.15px) saturate(1.05);
+        }
+
+        /* ===== ULTRA CINEMATIC INTRO ===== */
+
+        .quizIntro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at center, #140518, #000);
+            overflow: hidden;
+        }
+
+        /* glow pulse */
+        .introGlow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,77,141,.25), transparent 60%);
+            animation: glowPulse 4s infinite ease-in-out;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                transform: scale(.9);
+                opacity: .6;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(.9);
+                opacity: .6;
+            }
+        }
+
+        /* stars canvas */
+        #stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .5;
+        }
+
+        /* text */
+        .quizIntro__title {
+            font-size: clamp(30px,5vw,48px);
+            text-align: center;
+            letter-spacing: .5px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,77,141,.6);
+            min-height: 60px;
+        }
+
+        /* button dramatic entrance */
+        .quizIntro__btn {
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            padding: 16px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg,#ff4d8d,#7c5cff);
+            transition: .4s;
+        }
+
+            .quizIntro__btn.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+
+        /* Hareket hassasiyeti */
+        @media (prefers-reduced-motion: reduce) {
+            #fxFireworks {
+                display: none;
+            }
+
+            .quizIntro__card {
+                animation: none;
+            }
+        }
+
+
+        /* ===== ANA SAYFAYA DÖN BUTONU ===== */
+
+        .quizBackBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg,#ff4d8d,#7c5cff);
+            box-shadow: 0 10px 35px rgba(255,77,141,.35);
+            transition: .25s ease;
+        }
+
+            /* hover glow */
+            .quizBackBtn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 20px 55px rgba(255,77,141,.6);
+            }
+
+        /* mobil uyum */
+        @media(max-width:600px) {
+            .quizBackBtn {
+                width: 100%;
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Soft Fireworks Background -->
+    <canvas id="fxFireworks" aria-hidden="true"></canvas>
+
+    <div id="quizIntro" class="quizIntro">
+
+        <div class="introGlow"></div>
+        <canvas id="stars"></canvas>
+
+        <div class="quizIntro__card">
+            <h1 id="typeText" class="quizIntro__title"></h1>
+
+            <button id="introStartBtn" class="quizIntro__btn">
+                Başla 💗
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="quiz-box">
+
+        <h1>💗 Love Quiz</h1>
+
+        <div id="quizArea">
+
+            <div class="question" id="questionText"></div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="progress" id="progress"></div>
+
+        </div>
+
+        <a href="home.html" class="quizBackBtn">
+            🏠 Ana Sayfaya Dön
+        </a>
+
+    </div>
+
+    <script>
+
+        /* SORULAR */
+
+        const questions = [
+
+            {
+                q: "İlk kim 'Seni seviyorum' dedi?",
+                a: ["Ben", "Sen", "İkimiz", "Hatırlamıyorum"]
+            },
+
+            {
+                q: "İlk buluşma nerede oldu?",
+                a: ["Kafe", "Park", "Okul", "Sokakta 😄"]
+            },
+
+            {
+                q: "En çok hangi rengi seviyorum?",
+                a: ["Mor", "Siyah", "Pembe", "Bilmiyorsun 😏"]
+            },
+
+            {
+                q: "Beni en çok ne güldürür?",
+                a: ["Şakaların", "Sıgara deyişin", "Eşşekliklerin", "Her şey"]
+            },
+
+            {
+                q: "En çok neyi yapmayı severiz?",
+                a: ["Film izlemek", "Gezmek", "Konuşmak", "Hepsi"]
+            },
+
+            {
+                q: "En romantik anımız?",
+                a: ["İlk sarılma", "İlk öpüşme", "İlk 'Seni Seviyorum'", "Hepsi"]
+            },
+
+            {
+                q: "Ben sana en çok ne diyorum?",
+                a: ["Aşkım", "Bebeğim", "Güzelim", "Hepsi"]
+            },
+
+            {
+                q: "Beni en çok ne mutlu eder?",
+                a: ["Benimle İLgilenmen", "Sarılman", "Sesini duymak", "Hepsi"]
+            },
+
+            {
+                q: "Seni neden seviyorum?",
+                a: ["Kalbin", "Gülüşün", "Her şeyin", "Çünkü sensin"]
+            },
+
+            {
+                q: "Bu quizin sonucu ne olacak?",
+                a: ["Seni çok seviyorum", "Sonsuza kadar", "Evlenelim mi 😄", "Hepsi"]
+            }
+
+        ];
+
+        let index = 0;
+
+        function showQuestion() {
+
+            const q = questions[index];
+
+            document.getElementById("questionText").innerText = q.q;
+
+            const answers = document.getElementById("answers");
+            answers.innerHTML = "";
+
+            q.a.forEach(text => {
+                const btn = document.createElement("button");
+                btn.innerText = text;
+                btn.onclick = nextQuestion;
+                answers.appendChild(btn);
+            });
+
+            document.getElementById("progress").innerText =
+                (index + 1) + " / " + questions.length;
+
+        }
+
+        function nextQuestion() {
+
+            index++;
+
+            if (index >= questions.length) {
+                showResult();
+                return;
+            }
+
+            showQuestion();
+
+        }
+
+        function showResult() {
+
+            document.getElementById("quizArea").innerHTML = `
+                <div class="result">
+                💖 Tebrikler…<br><br>
+                Bu quizin tek doğru cevabı vardı:<br><br>
+                <b>Seni her şeyden çok seviyorum.</b><br><br>
+                 Sonsuza kadar yanında olucam.
+                </div>`
+        }
+
+        showQuestion();
+
+        /* =========================
+🎆 SOFT FIREWORKS (CANVAS)
+========================= */
+
+        (() => {
+            const canvas = document.getElementById("fxFireworks");
+            if (!canvas) return;
+
+            const ctx = canvas.getContext("2d", { alpha: true });
+            let W, H, dpr;
+
+            function resize() {
+                dpr = Math.max(1, window.devicePixelRatio || 1);
+                W = canvas.clientWidth = window.innerWidth;
+                H = canvas.clientHeight = window.innerHeight;
+                canvas.width = Math.floor(W * dpr);
+                canvas.height = Math.floor(H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener("resize", resize, { passive: true });
+            resize();
+
+            const bursts = [];
+            const gravity = 0.045;        // soft
+            const drag = 0.992;           // yumuşak sönüm
+            const spawnEveryMs = 900;     // seyrek patlama
+            const maxBursts = 6;          // göz yormasın
+
+            function rand(min, max) { return min + Math.random() * (max - min); }
+
+            function createBurst() {
+                if (bursts.length > maxBursts) bursts.shift();
+
+                const x = rand(W * 0.18, W * 0.82);
+                const y = rand(H * 0.12, H * 0.42);
+
+                const count = Math.floor(rand(14, 24));      // az parçacık
+                const hue = rand(320, 20);                   // pembe-mor arası (hue wrap)
+
+                const particles = [];
+                for (let i = 0; i < count; i++) {
+                    const a = rand(0, Math.PI * 2);
+                    const sp = rand(1.0, 2.3);
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(a) * sp,
+                        vy: Math.sin(a) * sp,
+                        life: rand(42, 70),
+                        maxLife: 70,
+                        r: rand(1.0, 2.0),
+                        hue
+                    });
+                }
+                bursts.push(particles);
+            }
+
+            let lastSpawn = 0;
+
+            function step(ts) {
+                // background clear (çok hafif iz bıraksın)
+                ctx.fillStyle = "rgba(0,0,0,0.10)";
+                ctx.fillRect(0, 0, W, H);
+
+                // spawn
+                if (ts - lastSpawn > spawnEveryMs) {
+                    lastSpawn = ts;
+                    createBurst();
+                }
+
+                // draw + update
+                for (let b = bursts.length - 1; b >= 0; b--) {
+                    const parts = bursts[b];
+                    for (let p = parts.length - 1; p >= 0; p--) {
+                        const o = parts[p];
+
+                        o.vx *= drag;
+                        o.vy = o.vy * drag + gravity;
+                        o.x += o.vx;
+                        o.y += o.vy;
+                        o.life -= 1;
+
+                        const alpha = Math.max(0, o.life / o.maxLife) * 0.55; // soft opacity
+                        // hue wrap fix
+                        const h = (o.hue + 360) % 360;
+
+                        ctx.beginPath();
+                        ctx.fillStyle = `hsla(${h}, 95%, 70%, ${alpha})`;
+                        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (o.life <= 0) parts.splice(p, 1);
+                    }
+                    if (parts.length === 0) bursts.splice(b, 1);
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            // reduced motion kontrolü
+            const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!reduce) requestAnimationFrame(step);
+        })();
+
+        /* ======================
+   ✨ TYPEWRITER EFFECT
+====================== */
+
+        const text = "Şimdi bir oyun oynayacağız...";
+        const el = document.getElementById("typeText");
+        const btn = document.getElementById("introStartBtn");
+
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                el.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 60);
+            } else {
+                btn.classList.add("show");
+            }
+        }
+
+        typeWriter();
+
+        /* ======================
+           ⭐ FLOATING STARS
+        ====================== */
+
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        let w, h;
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const stars = Array.from({ length: 120 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5,
+            speed: Math.random() * 0.3
+        }));
+
+        function drawStars() {
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = "white";
+
+            stars.forEach(s => {
+                ctx.globalAlpha = 0.3 + Math.random() * 0.7;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                s.y -= s.speed;
+                if (s.y < 0) s.y = h;
+            });
+
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        /* ======================
+           🎬 INTRO CLOSE
+        ====================== */
+
+        btn.onclick = () => {
+            document.getElementById("quizIntro").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("quizIntro").remove();
+            }, 600);
+        };
+
+
+
+    </script>
+
+    <audio id="bgMusic" src="love.mp3" loop></audio>
+</body>
+</html>

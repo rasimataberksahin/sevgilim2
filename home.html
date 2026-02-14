@@ -1,0 +1,212 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Seni Seviyorum ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+    <!-- Arka plan kalpleri -->
+    <div class="hearts" aria-hidden="true"></div>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <div class="brand">
+                <div class="brand__logo">💗</div>
+                <div>
+                    <div class="brand__name">Göksu</div>
+                    <div class="brand__sub">14 Şubat Özel</div>
+                </div>
+            </div>
+
+            <!-- HAMBURGER -->
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav" id="mobileNav">
+                <a href="#home">Ana Sayfa</a>
+                <a href="#features">Bölümler</a>
+                <a href="#gallery">Fotoğraflar</a>
+                <a href="#letter">Mektup</a>
+            </nav>
+
+            <!-- Overlay -->
+            <div class="menu-overlay" id="menuOverlay"></div>
+
+
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="bg" aria-hidden="true">
+            <div class="blob blob--1"></div>
+            <div class="blob blob--2"></div>
+            <div class="grid"></div>
+        </div>
+
+        <div class="container hero__grid">
+            <div class="hero__copy">
+                <span class="chip">✨ Sana Özel</span>
+
+                <h1 class="hero__title">
+                    Seni dünyadaki her şeyden çok seviyorum…<br>
+                    Dünyanın <span class="accent">enn güzel</span> kızı.
+                </h1>
+
+                <p class="hero__lead">
+                    Bu site; tamamen senin isteklerin üzerine geliştirilmeye devam edecektir.
+                </p>
+
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="#gallery">📸 Fotoğraflara Git</a>
+                    <a class="btn btn--soft" href="#letter">💌 Mektubu Oku</a>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat__label">
+                            Seninle geçen süre
+                            <span class="info-btn" id="infoBtn">ℹ️</span>
+                        </div>
+
+                        <div class="info-box" id="infoBox">
+                            Bu sayaç, sana açıldığım günden bugüne kadar geçen
+                            yıl, ay ve günleri otomatik olarak hesaplar. 💗
+                        </div>
+
+                        <div id="togetherText" class="stat__value">—</div>
+                        <div class="stat__sub love-cta"></div>
+                    </div>
+                    <div class="stat" id="quizTrigger" style="cursor:pointer;">
+                        <div class="stat__label">BURAYA TIKLA</div>
+                        <div class="stat__value">“Bence eğleniceksin.”</div>
+                        <div class="stat__sub">Ufak bir quiz seni bekliyor....</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section id="features" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title">Bölümler</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card__icon">📸</div>
+                    <h3>Fotoğraflar</h3>
+                    <p>Birlikte geçirdiğimiz güzel zamanlardan bazıları...</p>
+                    <button class="btn btn--primary js-go" data-target="#gallery">Aç</button>
+                </div>
+
+                <div class="card">
+                    <div class="card__icon">🗓️</div>
+                    <h3>1.Yıl</h3>
+                    <p>Bu alan ilişkimiz 1. yılını doldurduğunda aktif olacak:)</p>
+                    <button class="btn btn--primary js-go">Aç</button>
+                </div>
+
+                <div class="card">
+                    <div class="card__icon">💌</div>
+                    <h3>Mektup</h3>
+                    <p>Okuduktan sonra benimle dalga geçme biraz chatgpt yardım etti.</p>
+                    <button class="btn btn--primary js-go" data-target="#letter">Aç</button>
+                </div>
+
+                <div class="card">
+                    <div class="card__icon">🎵</div>
+                    <h3>Müzik</h3>
+                    <p>Seni Gördüm Rüyamda.</p>
+                    <button class="btn btn--primary js-surprise">Sürpriz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section__title">📸 Fotoğraflarımız</h2>
+
+            <div class="gallery">
+                <!-- DİKKAT: class adı nav değil, sliderBtn -> header nav ile çakışma bitti -->
+                <button class="sliderBtn prev" id="prev" aria-label="Önceki">‹</button>
+
+                <div class="frame">
+                    <img id="mainImg" src="./assets/1.jpg" alt="Fotoğraf" />
+                    <div class="frame__overlay">
+                        <div id="imgCounter" class="frame__counter">1 / 12</div>
+                    </div>
+                </div>
+
+                <button class="sliderBtn next" id="next" aria-label="Sonraki">›</button>
+            </div>
+
+            <div id="dots" class="dots" aria-label="Galeri noktaları"></div>
+
+        </div>
+    </section>
+
+    <!-- Letter -->
+    <section id="letter" class="section section--alt">
+        <div class="container">
+            <h2 class="section__title">Mektup</h2>
+
+            <div class="letter">
+                <h3>Sevgilim,</h3>
+                <p>
+                    Belki bugün başkalarının anlattığı gibi büyük sürprizlerimiz, pahalı hediyelerimiz ya da gösterişli planlarımız yok… ama garip bir şekilde içim çok rahat. Çünkü seni sevmenin en güzel tarafı, zaten her şeyin en başında “en yakın arkadaşım” olmandı. Seninle konuşabildiğim, susabildiğim, saçmalayabildiğim, en kötü hâlimle bile kendimi saklamak zorunda hissetmediğim o güven duygusu… işte benim için en değerli hediye bu. Belki bugün cebimiz çok dolu değil ama kalbimin en dolu olduğu yerde sen varsın. Ve ben biliyorum ki bir gün her şey değişse bile, bizim en güçlü yanımız hep aynı kalacak: Biz önce birbirini gerçekten anlayabilen iki insanız. İyi ki sevgilim oldun ama daha da önemlisi… iyi ki hâlâ en yakın arkadaşımsın.
+                </p>
+                <p>
+                    Benim için Sevgililer Günü tek bir takvim yaprağına sığabilecek bir şey değil. Seninle geçen her an, hayatın içinde sessizce parlayan küçük mucizeler gibi… Bazen sadece göz göze gelmemiz, bazen aynı şeye gülmemiz, bazen de hiçbir şey konuşmadan yan yana durabilmemiz… İşte bunların hepsi bana güç veriyor. Çünkü senin varlığın, en karmaşık günlerde bile içimde tuhaf bir huzur bırakıyor; sanki “ne olursa olsun, yalnız değilsin” diyen görünmez bir el gibi. Bu yüzden benim için sevmenin en gerçek hâli, özel günlerde değil, seninle paylaştığım o sıradan ama en değerli anların içinde saklı.
+
+                </p>
+                <p class="muted">— Ataberk</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="muted">Bu site dünyanın en güzel gülen kızı için yapıldı. ❤️</div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <div class="info-overlay" id="infoOverlay"></div>
+
+
+    <!--MÜZİK-->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./music/love.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- JS EN ALTA -->
+    <script src="./script.js"></script>
+
+
+
+</body>
+</html>
